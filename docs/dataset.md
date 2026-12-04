@@ -14,7 +14,7 @@ This dataset currently consists of two reference mapping campaigns covering the 
 The study area (Figure 1) encompasses various districts of Muttenz, a suburban municipality near Basel, Switzerland. The areas covered include parts of a historic town center, commercial areas, residential areas with detached houses, multi-story apartment buildings, diverse vegetation, and a mixed industrial area with production facilities and brownfield sites with parked vehicles and trucks. The road network, with a length of approximately 10 km, exhibits substantial heterogeneity, encompassing multi-lane roads, intersections with tram lines, wide pedestrian sidewalks, and ordinary two- and single-lane roads in residential areas.
 
 
-![Study area overview](assets/images/study_area.jpg)
+[![Study area overview](assets/images/study_area_web.jpg)](assets/images/study_area.jpg)
 
 ***Figure 1:*** *The study area in which our dataset was collected. The map shows the street network covered by two mobile mapping campaigns, the GCPs, TPs, and ITPs used for co-registration and georeferencing, as well as the locations of the local scenes (circled numbers). In addition, a number of representative images provide an impression of the conditions on site. Background map: © OpenStreetMap contributors*
 
@@ -28,21 +28,7 @@ The study area (Figure 1) encompasses various districts of Muttenz, a suburban m
 
 ## Versions
 
-**v2.0 is the current version of the query data. It replaces v1.0 and is the version used in [our paper](publications.md).**
-v1.0 remains available in the [archive](download.md#archive-superseded-versions).
-
-**Frame names cannot be compared between v1.0 and v2.0.** The same file name usually shows a different image in the two versions. Results, pose files or image lists keyed to v1.0 names do not carry over to v2.0.
-
-|                       | v1.0 (27 July 2026)                                                 | v2.0 (8 November 2026)                                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Frame numbering       | Order returned by the file system, not chronological                | Sorted by source file name, in capture order                                                                                                               |
-| iPhone frames         | Roughly every 5th frame, at irregular intervals                     | Every 5th frame, starting with the first                                                                                                                   |
-| Camera folder names   | `canon_eosr_24mm`, `canon_eosr_35mm`, `gopro_hero7`, `iphone_14pro` | `canon-eosr-24mm`, `canon-eosr-35mm`, `gopro-hero7`, `iphone-14pro`                                                                                        |
-| Images                | Earlier export                                                      | Re-exported and re-anonymized                                                                                                                              |
-| Poses and calibration | Earlier adjustment                                                  | Updated: the self-calibrating SfM process was rerun without the affinity and skew terms b1, b2 (see [Calibration](dataset/query-sequences.md#calibration)) |
-{: .plain-table }
-
-The number of images per sequence is the same in both versions, and the Canon and GoPro frames are the same images, numbered differently. Of the 1874 iPhone images in v2.0, 338 are also in v1.0, under different numbers. Poses in v1.0 remain valid for the v1.0 images, but v1.0 sequences are not in temporal order, so they should not be treated as continuous trajectories.
+**Current version: v2.1 (4 December 2026).** See [Versions](versions.md) for the changes in each release and how to update earlier downloads.
 
 ## Ground-truth generation
 
@@ -72,15 +58,17 @@ Reference_campaigns/
 │   │   └── images/
 │   ├── stereo_back_left/     # same layout as stereo_front
 │   └── stereo_back_right/    # same layout as stereo_front
-└── 2025_reference_campaign/
-    ├── mono_front/
-    │   ├── camera_system.json
-    │   ├── poses.json
-    │   └── images/
-    └── panorama_camera/
-        ├── camera_system.json
-        ├── poses.json
-        └── images/
+├── 2025_reference_campaign/
+│   ├── mono_front/
+│   │   ├── camera_system.json
+│   │   ├── poses.json
+│   │   └── images/
+│   └── panorama_camera/
+│       ├── camera_system.json
+│       ├── poses.json
+│       └── images/
+├── 2023_reference_campaign_poses_only_v2.1.zip   # poses.json files only: updates reference data v1.0 → v2.1 (see Versions)
+└── 2025_reference_campaign_poses_only_v2.1.zip   # poses.json files only: updates reference data v1.0 → v2.1 (see Versions)
 ```
 
 ```
@@ -96,9 +84,7 @@ Query_sequences/
 │   ├── gopro-hero7/                # same internal layout
 │   └── iphone-14pro/               # same internal layout
 ├── scene_2/ … scene_5/             # identical layout
-└── archive/
-    └── v01/                        # superseded query data (see Versions)
-        └── scene_1.zip … scene_5.zip
+└── Query_sequences_poses_only_v2.1.zip  # poses.json files only: updates query data v2.0 → v2.1 (see Versions)
 ```
 
 #### Metadata schema
@@ -148,23 +134,23 @@ Query_sequences/
 `poses.json`
 ```
 {
-        "1_canon-eosr-35mm_0_2025-02-04_00000.jpg": [
-        -0.6059003081794297,
-        0.6045343483171625,
-        0.5171296145579134,
-        4276716.34410239,
-        0.6816723538160863,
-        0.059405904000434835,
-        0.7292418944443111,
-        573601.1540910236,
-        0.4101312211852553,
-        0.7943608501648575,
-        -0.448088407721575,
-        4681655.5119934585,
-        0.0,
-        0.0,
-        0.0,
-        1.0
+    "1_canon-eosr-35mm_0_2025-02-04_00000.jpg": [
+            -0.6035105099234177,
+            0.6043946253373953,
+            0.520079033681657,
+            4276716.344102389,
+            0.6853514382564491,
+            0.05984469378904813,
+            0.7257492808850118,
+            573601.1540910236,
+            0.407514994192598,
+            0.7944342323242151,
+            -0.45033962741429084,
+            4681655.5119934585,
+            0.0,
+            0.0,
+            0.0,
+            1.0
         ]
 }
 ```
@@ -184,7 +170,7 @@ We provide an image pose for each image in `poses.json`. The relative orientatio
 
 Image poses describe the transformation from **camera to world** coordinates.
 
-- **World coordinate system:** WGS84 Earth-Centered, Earth-Fixed (ECEF) coordinates, in metres.
+- **World coordinate system:** CHTRF95 Earth-Centered, Earth-Fixed (ECEF) coordinates ([EPSG:4932](https://epsg.io/4932)), in metres. CHTRF95 is the Swiss realization of ETRS89.
 - **Camera coordinate system:** follows the **photogrammetric convention** — x-axis points right, y-axis points upward, z-axis points backward (toward the viewer).
 
 $$

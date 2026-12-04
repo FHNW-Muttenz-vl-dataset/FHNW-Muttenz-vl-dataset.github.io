@@ -7,7 +7,7 @@ nav_order: 2
 
 # Query sequences
 
-Five representative scenes are used to query against the reference data. As mapping sensors, we employed four different camera systems to acquire query images with different characteristics, including resolution, field of view, and camera models. The four camera systems are: a Canon EOS R equipped with a 24 mm or 35 mm lens, a GoPro Hero 7, and an iPhone 14 Pro (Table 1).
+Five representative scenes are used to query against the reference data. We employed four different camera systems to acquire query images with different characteristics, including resolution, field of view, and camera models. The four camera systems are: a Canon EOS R equipped with a 24 mm or 35 mm lens, a GoPro Hero 7, and an iPhone 14 Pro (Table 1).
 
 <style>
 .camera-table {
@@ -76,10 +76,7 @@ The query image acquisition was conducted in late winter (February) 2025. Weathe
 
 The query cameras (Canon EOS R, GoPro Hero 7, iPhone 14 Pro) are self-calibrated: their calibration parameters are estimated jointly with the image poses during the bundle adjustment (see [Ground-Truth Generation](#ground-truth-generation) below). Using the estimated parameters, all query images are undistorted to follow a standard camera model: pinhole for the Canon EOS R and iPhone, and equidistant fisheye for the GoPro.
 
-The camera model comprises the focal length, the principal point, the radial distortion coefficients k1–k4 and the decentering coefficients p1, p2 (Brown–Conrady). The affinity and skew terms b1 and b2 are **not** estimated.
-
-{: .important }
-> **Change in v2.0 compared to v1.0.** In v1.0, b1 and b2 were estimated as well. Since b1 is strongly correlated with the focal length, the self-calibrating SfM process that jointly estimates the poses and the camera calibration was rerun with the adjusted camera model (without b1 and b2). As a consequence, the **query ground-truth poses, the undistorted query images, the camera calibration parameters and the per-scene co-registration figures have changed**. This update concerns the query data only. Query data downloaded earlier (v1.0) no longer match the paper and should be replaced; mixing v1.0 and v2.0 files gives incorrect results. See [Versions](../dataset.md#versions) for all differences.
+The camera model comprises the focal length, the principal point, the radial distortion coefficients k1–k4 and the decentering coefficients p1, p2 (Brown–Conrady). The affinity and skew terms b1 and b2 are **not** estimated, because b1 is strongly correlated with the focal length.
 
 How stable the poses and the calibration are with respect to the control point configuration is analysed in [Uncertainty of the ground-truth poses](#uncertainty-of-the-ground-truth-poses) (Table 5).
 

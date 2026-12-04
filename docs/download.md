@@ -22,13 +22,19 @@ This dataset is licensed under the [**Creative Commons Attribution-NonCommercial
 
 ## Access - download links
 
-We provide the data bundled as zip-archive. The bundles are created per camera system for the reference data and per scene for the query sequences. Under the download link below you can select the bundles you would like to download. Please note that the size of the bundles varies greatly and the download may take some time.
+We provide the data bundled as zip archives. The bundles are created per camera system for the reference data and per scene for the query sequences. Under the download links below you can select the bundles you would like to download. Please note that the size of the bundles varies greatly and the download may take some time.
 
 {: .note }
 By downloading this dataset, you agree to the terms of the [License](#license).
 
 {: .important }
-> **The query bundles were updated with v2.0.** v1.0 is superseded and remains available in the `archive/v01/` folder of the Query Sequences download (see the [archive](#archive-superseded-versions) below). Frame names differ between the two versions, so they cannot be mixed. See [Versions](dataset.md#versions).
+> **v2.1 (4 December 2026) replaces all bundles and corrects their poses.** The reference data had not changed since v1.0 (v2.0 updated the query data only), so v2.1 replaces reference data from v1.0 and query data from v2.0. All earlier bundles have been withdrawn. To update an existing copy, unzip the small poses-only files over it:
+>
+> - **Reference data (v1.0):** `2023_reference_campaign_poses_only_v2.1.zip` and `2025_reference_campaign_poses_only_v2.1.zip`
+> - **Query data v2.0:** `Query_sequences_poses_only_v2.1.zip`
+> - **Query data v1.0:** no update possible; download the full query bundles again
+>
+> See [Versions](versions.md#v21-4-december-2026).
 
 | **Reference Data**    | [Download link](https://kdrive.infomaniak.com/app/share/1918313/e80814a5-47d4-44b9-baa5-83b693b2717c) |
 | **Query Sequences**   | [Download link](https://kdrive.infomaniak.com/app/share/1918313/5884136c-ccbd-4d79-a16a-1629e109c249) |
@@ -54,6 +60,9 @@ Use these SHA-256 checksums to verify the completeness/integrity of a downloaded
 .checksum-table code {
   font-size: 0.85em;
 }
+.checksum-table code.copyable {
+  word-break: break-all;
+}
 </style>
 
 {% assign checksum_groups = site.data.checksums.bundles | group_by: "group" %}
@@ -66,22 +75,6 @@ Use these SHA-256 checksums to verify the completeness/integrity of a downloaded
   </thead>
   <tbody>
     {% for bundle in group.items %}<tr><td>{{ bundle.label }}</td><td><code>{{ bundle.file }}</code> ({{ bundle.size_gb }} GB)</td><td><code class="copyable">{{ bundle.sha256 }}</code></td></tr>
-    {% endfor %}
-  </tbody>
-</table>
-{% endfor %}
-
-### Archive (superseded versions)
-
-{% for archived in site.data.checksums.archived %}
-**{{ archived.version }}** ({{ archived.status }}): the query bundles were replaced by v2.0. See [Versions](dataset.md#versions). Its bundles unpack to the same folder names as v2.0 (`scene_1/` to `scene_5/`), so unpack the two versions into separate folders.
-
-<table class="checksum-table">
-  <thead>
-    <tr><th>Scene</th><th>File name</th><th>SHA-256 checksum</th></tr>
-  </thead>
-  <tbody>
-    {% for bundle in archived.bundles %}<tr><td>{{ bundle.label }}</td><td><code>{{ bundle.file }}</code> ({{ bundle.size_gb }} GB)</td><td><code class="copyable">{{ bundle.sha256 }}</code></td></tr>
     {% endfor %}
   </tbody>
 </table>
