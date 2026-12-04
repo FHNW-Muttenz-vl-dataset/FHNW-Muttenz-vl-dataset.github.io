@@ -104,7 +104,7 @@ The specification of each camera system as well as the footprints are provided i
 
 
 
-During the reference mapping campaigns, all cameras were triggered synchronously at approximately 4 m intervals. Wide roads were traversed in both directions, while narrow roads were traversed only once. Construction activities slightly changed the road network coverage between campaigns. The number of acquired images per campaign and camera system is reported in the Table 2.
+During the reference mapping campaigns, all cameras were triggered synchronously at approximately 4 m intervals. Wide roads were traversed in both directions, while narrow roads were traversed only once. Construction activities slightly changed the road network coverage between campaigns. The number of acquired images per campaign and camera system is reported in Table 2.
 
 <table class="mm-table">
   <thead>
